@@ -160,15 +160,6 @@ export default function Home() {
           }
         });
 
-        gsap.to(['.theme-text', '#scroll-indicator'], {
-          color: '#1a1a1a',
-          scrollTrigger: {
-            trigger: '#philosophy',
-            start: 'top 80%',
-            end: 'top 78%',
-            scrub: true,
-          }
-        });
 
         gsap.to('.nav-theme', {
           '--nav-color': '#1a1a1a',
@@ -245,13 +236,14 @@ export default function Home() {
           }
         });
 
-        // --- 5. METHODOLOGY THEME (BLACK NAVBAR ON BEIGE) ---
+        // --- 5. SERVICES THEME (DARK NAVBAR ON POWDER BLUE) ---
+        // Services is now a light powder-blue section, so navbar flips to black.
         gsap.to(['.theme-text', '#scroll-indicator'], {
           color: '#1a1a1a',
           scrollTrigger: {
-            trigger: '#methodology',
-            start: 'top 80%',
-            end: 'top 75%',
+            trigger: '#work',
+            start: 'bottom 80%',
+            end: 'bottom 75%',
             scrub: true,
           }
         });
@@ -259,9 +251,9 @@ export default function Home() {
         gsap.to('.nav-theme', {
           '--nav-color': '#1a1a1a',
           scrollTrigger: {
-            trigger: '#methodology',
-            start: 'top 80%',
-            end: 'top 75%',
+            trigger: '#work',
+            start: 'bottom 80%',
+            end: 'bottom 75%',
             scrub: true,
           }
         });
@@ -269,7 +261,91 @@ export default function Home() {
         gsap.to('.nav-theme-logo', {
           filter: 'brightness(0) invert(0)',
           scrollTrigger: {
+            trigger: '#work',
+            start: 'bottom 80%',
+            end: 'bottom 75%',
+            scrub: true,
+          }
+        });
+
+        gsap.to(['#scroll-indicator', '.nav-theme-border'], {
+          borderColor: 'rgba(0, 0, 0, 0.15)',
+          backgroundColor: (index: number, target: Element) => target.classList.contains('nav-theme-border') ? 'rgba(0, 0, 0, 0.05)' : 'transparent',
+          scrollTrigger: {
+            trigger: '#work',
+            start: 'bottom 80%',
+            end: 'bottom 75%',
+            scrub: true,
+          }
+        });
+
+        // --- 6. METHODOLOGY THEME (BACK TO WHITE NAVBAR ON DARK) ---
+        gsap.to(['.theme-text', '#scroll-indicator'], {
+          color: '#ffffff',
+          scrollTrigger: {
             trigger: '#methodology',
+            start: 'top 30%',
+            end: 'top 25%',
+            scrub: true,
+          }
+        });
+
+        gsap.to('.nav-theme', {
+          '--nav-color': '#ffffff',
+          scrollTrigger: {
+            trigger: '#methodology',
+            start: 'top 30%',
+            end: 'top 25%',
+            scrub: true,
+          }
+        });
+
+        gsap.to('.nav-theme-logo', {
+          filter: 'brightness(0) invert(1)',
+          scrollTrigger: {
+            trigger: '#methodology',
+            start: 'top 30%',
+            end: 'top 25%',
+            scrub: true,
+          }
+        });
+
+        gsap.to(['#scroll-indicator', '.nav-theme-border'], {
+          borderColor: 'rgba(255, 255, 255, 0.2)',
+          backgroundColor: (index: number, target: Element) => target.classList.contains('nav-theme-border') ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
+          scrollTrigger: {
+            trigger: '#methodology',
+            start: 'top 30%',
+            end: 'top 25%',
+            scrub: true,
+          }
+        });
+
+        // --- 7. SOCIAL TRUST THEME (BLACK NAVBAR ON BEIGE) ---
+        gsap.to(['.theme-text', '#scroll-indicator'], {
+          color: '#000000',
+          scrollTrigger: {
+            trigger: '#social-trust',
+            start: 'top 80%',
+            end: 'top 75%',
+            scrub: true,
+          }
+        });
+
+        gsap.to('.nav-theme', {
+          '--nav-color': '#000000',
+          scrollTrigger: {
+            trigger: '#social-trust',
+            start: 'top 80%',
+            end: 'top 75%',
+            scrub: true,
+          }
+        });
+
+        gsap.to('.nav-theme-logo', {
+          filter: 'brightness(0) contrast(100%)', // Pure black filter
+          scrollTrigger: {
+            trigger: '#social-trust',
             start: 'top 80%',
             end: 'top 75%',
             scrub: true,
@@ -277,17 +353,17 @@ export default function Home() {
         });
 
         gsap.to(['#scroll-indicator', '.nav-theme-border'], {
-          borderColor: 'rgba(0, 0, 0, 0.1)',
-          backgroundColor: (index, target) => target.classList.contains('nav-theme-border') ? 'rgba(0, 0, 0, 0.2)' : 'transparent',
+          borderColor: 'rgba(0, 0, 0, 0.2)',
+          backgroundColor: (index: number, target: Element) => target.classList.contains('nav-theme-border') ? 'rgba(0, 0, 0, 0.1)' : 'transparent',
           scrollTrigger: {
-            trigger: '#methodology',
+            trigger: '#social-trust',
             start: 'top 80%',
             end: 'top 75%',
             scrub: true,
           }
         });
 
-        // --- 6. CTA THEME (BACK TO WHITE NAVBAR ON BLACK) ---
+        // --- 8. CTA SECTION THEME (BACK TO WHITE NAVBAR ON DARK) ---
         gsap.to(['.theme-text', '#scroll-indicator'], {
           color: '#ffffff',
           scrollTrigger: {
@@ -320,7 +396,7 @@ export default function Home() {
 
         gsap.to(['#scroll-indicator', '.nav-theme-border'], {
           borderColor: 'rgba(255, 255, 255, 0.2)',
-          backgroundColor: (index, target) => target.classList.contains('nav-theme-border') ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
+          backgroundColor: (index: number, target: Element) => target.classList.contains('nav-theme-border') ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
           scrollTrigger: {
             trigger: '#cta-section',
             start: 'top 80%',
@@ -366,11 +442,11 @@ export default function Home() {
               <div 
                 key={i} 
                 ref={el => { wordsRef.current[i] = el; }}
-                className="flex items-center gap-6 whitespace-nowrap text-[43px] font-black tracking-tighter lowercase"
+                className="flex items-center gap-4 md:gap-6 whitespace-nowrap text-2xl md:text-[43px] font-black tracking-tighter lowercase"
               >
                 {row.map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-6">
-                    <span className="theme-text text-white inline-block transition-colors duration-500 font-display">
+                  <div key={idx} className="flex items-center gap-4 md:gap-6">
+                    <span className="theme-text text-white inline-block font-display" style={{ willChange: 'color' }}>
                       {item.word}
                     </span>
                     <div className={`h-[11px] w-[11px] rounded-full ${item.color} opacity-80 shadow-[0_0_10px_rgba(255,255,255,0.1)]`} />
@@ -401,9 +477,12 @@ export default function Home() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 1, duration: 1 }}
-            className="max-w-[280px] md:max-w-sm"
+            className="max-w-[180px] md:max-w-sm"
           >
-            <p className="theme-text text-sm md:text-base font-medium text-white/40 leading-tight font-display">
+            <p 
+              className="theme-text text-xs md:text-lg text-white/40 leading-tight"
+              style={{ fontFamily: '"Google Sans", "Product Sans", sans-serif' }}
+            >
               WictroniX is the <span className="theme-text text-white">execution layer</span> between <br />
               your ideas and <span className="theme-text text-white">outcomes.</span>
             </p>
@@ -416,11 +495,17 @@ export default function Home() {
         <Philosophy />
       </div>
 
-      <SelectedWork />
+      <div className="relative z-20 shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
+        <SelectedWork />
+      </div>
 
-      <Services />
+      <div id="services" className="relative z-10 md:-mt-[100vh]">
+        <Services />
+      </div>
 
-      <Methodology />
+      <div id="methodology" className="relative z-20 mt-0 md:mt-[500vh]">
+        <Methodology />
+      </div>
 
       <SocialTrust />
 
@@ -434,11 +519,15 @@ export default function Home() {
       <div className="fixed bottom-8 right-8 md:bottom-12 md:right-12 z-[100] pointer-events-none">
         <div
           id="scroll-indicator"
-          className="group flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/20 backdrop-blur-md  hover:border-[#00A8FF]/60 hover:bg-white/5 pointer-events-auto"
+          className="group flex h-10 w-10 md:h-16 md:w-16 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/20 backdrop-blur-md hover:border-[#00A8FF]/60 hover:bg-white/5 pointer-events-auto"
         >
           <ArrowDown
+            size={14}
+            className="theme-text text-white/50 transition-transform duration-500 group-hover:translate-y-1 group-hover:text-[#00A8FF] md:hidden"
+          />
+          <ArrowDown
             size={20}
-            className="theme-text text-white/50 transition-transform duration-500 group-hover:translate-y-1 group-hover:text-[#00A8FF]"
+            className="theme-text text-white/50 transition-transform duration-500 group-hover:translate-y-1 group-hover:text-[#00A8FF] hidden md:block"
           />
         </div>
       </div>

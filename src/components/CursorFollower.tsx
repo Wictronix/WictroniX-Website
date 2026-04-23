@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { motion, useSpring, useMotionValue, AnimatePresence } from 'framer-motion';
 
 export default function CursorFollower() {
-  const [cursorType, setCursorType] = useState<'default' | 'hover' | 'invert' | 'link' | 'hide' | 'philosophy' | 'explore'>('default');
+  const [cursorType, setCursorType] = useState<'default' | 'hover' | 'invert' | 'link' | 'hide' | 'philosophy' | 'explore' | 'methodology'>('default');
   const [activeSection, setActiveSection] = useState<string>('');
   
   const mouseX = useMotionValue(-100);
@@ -39,7 +39,9 @@ export default function CursorFollower() {
         setCursorType('explore');
       } else if (isInteractive) {
         setCursorType('hover');
-      } else if (sectionId === 'philosophy' || sectionId === 'methodology' || sectionId === 'social-trust') {
+      } else if (sectionId === 'methodology') {
+        setCursorType('methodology');
+      } else if (sectionId === 'philosophy' || sectionId === 'social-trust' || sectionId === 'services') {
         setCursorType('philosophy');
       } else {
         setCursorType('default');
@@ -84,7 +86,7 @@ export default function CursorFollower() {
         animate={{
           width: cursorType === 'explore' ? 80 : cursorType === 'hover' ? 60 : 32,
           height: cursorType === 'explore' ? 80 : cursorType === 'hover' ? 60 : 32,
-          borderColor: cursorType === 'philosophy' ? '#000000' : cursorType === 'explore' ? '#ffffff' : '#ffffff',
+          borderColor: cursorType === 'philosophy' ? '#000000' : '#ffffff',
           backgroundColor: cursorType === 'explore' ? '#ffffff' : 'rgba(255, 255, 255, 0)',
         }}
         transition={{
@@ -154,11 +156,11 @@ export default function CursorFollower() {
           translateY: '-50%',
         }}
         animate={{
-          scale: cursorType === 'hover' || cursorType === 'philosophy' || cursorType === 'explore' ? 0 : 1,
-          opacity: cursorType === 'hover' || cursorType === 'philosophy' || cursorType === 'explore' ? 0 : 1,
+          scale: (cursorType === 'hover' || cursorType === 'philosophy' || cursorType === 'explore') ? 0 : 1,
+          opacity: (cursorType === 'hover' || cursorType === 'philosophy' || cursorType === 'explore') ? 0 : 1,
           backgroundColor: '#00A8FF',
         }}
-        className="absolute h-1 w-1 rounded-full z-10"
+        className="absolute h-1.5 w-1.5 rounded-full z-10"
       />
     </div>
   );

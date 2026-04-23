@@ -5,6 +5,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const navLinks = [
   { name: 'About Us', href: '#about' },
@@ -87,9 +91,9 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-4">
-            <button className="nav-theme-border group relative overflow-hidden rounded-full border border-white/20 px-5 py-2 text-sm font-bold text-[color:var(--nav-color,white)] transition-all hover:border-[#00A8FF]/50">
+            <button className="group relative overflow-hidden rounded-full border border-black px-6 py-2 text-sm font-bold text-black bg-white transition-all hover:bg-black hover:text-white">
               <span className="relative z-10">Partner With Us</span>
-              <div className="absolute inset-0 -translate-x-full bg-white/10 transition-transform duration-500 group-hover:translate-x-0" />
+              <div className="absolute inset-0 -translate-x-full bg-black transition-transform duration-500 group-hover:translate-x-0" />
             </button>
           </div>
 
@@ -122,7 +126,15 @@ export default function Navbar() {
               transition={{ type: 'spring', damping: 28, stiffness: 220 }}
               className="fixed right-0 top-0 z-50 h-screen w-full max-w-xs border-l border-white/10 bg-gradient-to-b from-[#050505] to-[#0a0a0a] p-8 shadow-2xl lg:hidden"
             >
-              <div className="flex flex-col gap-8 pt-24">
+              {/* Close Button Inside Sidebar */}
+              <button 
+                onClick={() => setIsOpen(false)}
+                className="absolute top-8 right-8 text-white/40 hover:text-white transition-colors"
+              >
+                <X size={24} />
+              </button>
+
+              <div className="flex flex-col gap-4 pt-24">
                 {navLinks.map((link, i) => (
                   <motion.div
                     key={link.name}
@@ -132,7 +144,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className="text-3xl font-bold tracking-tighter text-white hover:text-[#00A8FF] transition-colors"
+                      className="text-[10px] font-black uppercase tracking-[0.5em] text-white/50 hover:text-[#00A8FF] transition-colors"
                       onClick={() => setIsOpen(false)}
                     >
                       {link.name}
@@ -143,7 +155,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 }}
-                  className="mt-6 w-full rounded-2xl bg-[#00A8FF] py-4 text-lg font-bold text-black shadow-lg shadow-[#00A8FF]/20"
+                  className="mt-6 w-full rounded-xl bg-[#00A8FF] py-3 text-sm font-bold text-black shadow-lg shadow-[#00A8FF]/20"
                 >
                   Partner With Us
                 </motion.button>

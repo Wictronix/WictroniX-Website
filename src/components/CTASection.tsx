@@ -1,101 +1,127 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Rocket, Building2, ArrowRight, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 export default function CTASection() {
-  const { scrollYProgress } = useScroll();
+  const containerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
   
-  // Parallax values for the 3D environment
-  const cubeRotateX = useTransform(scrollYProgress, [0.8, 1], [45, 405]);
-  const cubeRotateY = useTransform(scrollYProgress, [0.8, 1], [45, 405]);
-  const contentY = useTransform(scrollYProgress, [0.8, 1], [100, 0]);
-  const opacity = useTransform(scrollYProgress, [0.8, 0.9], [0, 1]);
+  // Parallax and rotation values
+  const cubeRotateX = useTransform(scrollYProgress, [0, 1], [0, 360]);
+  const cubeRotateY = useTransform(scrollYProgress, [0, 1], [0, 720]);
+  const shard1Y = useTransform(scrollYProgress, [0, 1], [-100, 100]);
+  const shard2Y = useTransform(scrollYProgress, [0, 1], [50, -150]);
+  const shard3Y = useTransform(scrollYProgress, [0, 1], [-200, 200]);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
   return (
-    <section id="cta-section" className="relative w-full min-h-screen bg-[#000000] overflow-hidden flex items-center justify-center py-32">
-      {/* Background Cinematic Atmosphere */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/5 blur-[160px] rounded-full" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600/5 blur-[120px] rounded-full" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-8 w-full flex flex-col items-center">
+    <section 
+      id="cta-section" 
+      ref={containerRef}
+      className="relative w-full min-h-[100vh] bg-[#050505] overflow-hidden flex items-center justify-center py-24"
+    >
+      {/* 3D Parallax Background Layer */}
+      <motion.div style={{ opacity: bgOpacity }} className="absolute inset-0 pointer-events-none">
+        {/* Dynamic Glows */}
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-blue-600/10 blur-[150px] rounded-full animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-purple-600/10 blur-[150px] rounded-full animate-pulse" style={{ animationDelay: '1s' }} />
         
-        {/* 3D Cinematic Element */}
-        <div className="relative mb-24 perspective-[1500px]">
+        {/* Floating 3D Shards */}
+        <motion.div style={{ y: shard1Y }} className="absolute top-[20%] left-[15%] w-16 h-16 border border-white/10 bg-white/5 rotate-45 backdrop-blur-sm" />
+        <motion.div style={{ y: shard2Y }} className="absolute top-[60%] right-[10%] w-24 h-24 border border-white/10 bg-white/5 -rotate-12 backdrop-blur-sm" />
+        <motion.div style={{ y: shard3Y }} className="absolute bottom-[15%] left-[25%] w-12 h-12 border border-white/10 bg-white/5 rotate-[60deg] backdrop-blur-sm" />
+        
+        {/* Grid Floor */}
+        <div className="absolute bottom-0 left-0 w-full h-[30%] bg-[linear-gradient(to_bottom,transparent,#000)] z-10" />
+        <div className="absolute bottom-0 left-0 w-full h-full opacity-10 [perspective:1000px]">
+          <div className="absolute inset-0 [background-image:linear-gradient(to_right,#ffffff10_1px,transparent_1px),linear-gradient(to_bottom,#ffffff10_1px,transparent_1px)] [background-size:100px_100px] [transform:rotateX(60deg)_translateZ(-200px)]" />
+        </div>
+      </motion.div>
+
+      <div className="relative z-20 max-w-7xl mx-auto px-8 w-full flex flex-col items-center">
+        
+        {/* Central Cinematic Logo */}
+        <div className="relative mb-16 perspective-[2000px]">
           <motion.div 
             style={{ 
-              rotateX: cubeRotateX, 
               rotateY: cubeRotateY,
               transformStyle: 'preserve-3d' 
             }}
-            className="relative w-48 h-48 md:w-64 md:h-64"
+            className="relative w-32 h-32 md:w-48 md:h-48 flex items-center justify-center"
           >
-            {/* 3D Glass Cube Faces */}
-            {[
-              { transform: 'rotateY(0deg) translateZ(128px)' },
-              { transform: 'rotateY(180deg) translateZ(128px)' },
-              { transform: 'rotateY(90deg) translateZ(128px)' },
-              { transform: 'rotateY(-90deg) translateZ(128px)' },
-              { transform: 'rotateX(90deg) translateZ(128px)' },
-              { transform: 'rotateX(-90deg) translateZ(128px)' }
-            ].map((face, i) => (
-              <div
-                key={i}
-                className="absolute inset-0 border border-white/10 bg-white/[0.02] backdrop-blur-md shadow-[inset_0_0_40px_rgba(255,255,255,0.05)]"
-                style={{ ...face, backfaceVisibility: 'visible' }}
-              />
-            ))}
-            
-            {/* Internal Core Light */}
-            <div className="absolute inset-0 m-auto w-12 h-12 bg-blue-500/20 rounded-full blur-2xl animate-pulse" />
+            <img 
+              src="/wx_logos/wx.png" 
+              alt="WX Logo" 
+              className="w-full h-full object-contain" 
+            />
           </motion.div>
         </div>
 
-        {/* Content Section */}
-        <motion.div 
-          style={{ y: contentY, opacity }}
-          className="text-center flex flex-col items-center"
-        >
-          <div className="inline-flex items-center gap-3 px-4 py-2 bg-white/5 rounded-full border border-white/10 mb-8">
-            <Sparkles className="w-4 h-4 text-blue-400" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/60">Ready to execute?</span>
-          </div>
+        {/* Action Content */}
+        <div className="text-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-3 px-6 py-2 bg-white/5 rounded-full border border-white/10 mb-12 backdrop-blur-sm"
+          >
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/80">Are you ready?</span>
+          </motion.div>
 
-          <h2 className="text-5xl md:text-7xl font-black tracking-tighter text-white uppercase italic font-display leading-[0.8] mb-12">
-            Reach the <br />
-            <span className="text-blue-600">Next Stage</span>
+          <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-white uppercase font-display leading-[0.75] mb-16 relative">
+            Next <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-400">Gen Tech.</span>
           </h2>
 
-          <p className="text-lg md:text-2xl text-white/40 max-w-2xl font-sans leading-relaxed mb-16">
-            We don't sell hours. We sell outcomes. <br />
-            Choose your execution path and start shipping.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col md:flex-row gap-6 w-full max-w-xl">
-            <Link 
-              href="/contact"
-              className="flex-1 group relative px-8 py-6 bg-white text-black font-black uppercase tracking-tighter rounded-2xl overflow-hidden transition-all hover:scale-105 active:scale-95 text-center"
-            >
-              <span className="relative z-10 flex items-center justify-center gap-2 text-xl">
-                Start Project <Rocket size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </span>
-            </Link>
-
-            <Link 
-              href="/audit"
-              className="flex-1 group relative px-8 py-6 border border-white/10 text-white font-black uppercase tracking-tighter rounded-2xl overflow-hidden transition-all hover:border-white/30 hover:bg-white/5 active:scale-95 text-center"
-            >
-              <span className="relative z-10 flex items-center justify-center gap-2 text-xl">
-                Team Audit <Building2 size={20} className="group-hover:scale-110 transition-transform" />
-              </span>
-            </Link>
+          {/* Path Selection Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
+            {[
+              { 
+                title: 'Start Project', 
+                desc: 'Scale your ideas with our execution squad.', 
+                icon: Rocket, 
+                href: '/contact',
+                primary: true 
+              },
+              { 
+                title: 'Team Audit', 
+                desc: 'Optimise your existing tech ecosystem.', 
+                icon: Building2, 
+                href: '/audit',
+                primary: false 
+              }
+            ].map((path, i) => (
+              <Link key={i} href={path.href}>
+                <motion.div
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  className={`group relative p-8 rounded-[2rem] border transition-all duration-500 text-left h-full flex flex-col justify-between ${
+                    path.primary 
+                    ? 'bg-blue-600 border-blue-500 shadow-[0_15px_40px_rgba(37,99,235,0.3)]' 
+                    : 'bg-white/5 border-white/10 backdrop-blur-xl hover:bg-white/10'
+                  }`}
+                >
+                  <div>
+                    <path.icon className={`w-8 h-8 mb-6 ${path.primary ? 'text-white' : 'text-blue-500'}`} />
+                    <h3 className="text-2xl font-black uppercase tracking-tighter text-white mb-3 font-display">
+                      {path.title}
+                    </h3>
+                    <p className={`text-sm mb-8 ${path.primary ? 'text-white/80' : 'text-white/40'}`}>
+                      {path.desc}
+                    </p>
+                  </div>
+                  <div className={`inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest ${path.primary ? 'text-white' : 'text-blue-500'}`}>
+                    Initialize <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform" />
+                  </div>
+                </motion.div>
+              </Link>
+            ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

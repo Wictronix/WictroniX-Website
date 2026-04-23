@@ -104,25 +104,38 @@ export default function Hero() {
 
   const getPosition = (i: number) => {
     const relativeIndex = (i - index + CARD_DATA.length) % CARD_DATA.length;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
     
     // Position 0: Mid-Right (Entering/Full Opacity)
     if (relativeIndex === 1) {
       return { 
-        x: '60%', y: '40%', scale: 0.7, opacity: 1, zIndex: 10,
+        x: isMobile ? '30%' : '60%', 
+        y: isMobile ? '80%' : '40%', 
+        scale: isMobile ? 0.4 : 0.7, 
+        opacity: 1, 
+        zIndex: 10,
         rotate: 20
       };
     }
     // Position 1: Bottom-Right (Active/Large)
     if (relativeIndex === 0) {
       return { 
-        x: '-10%', y: '80%', scale: 1, opacity: 1, zIndex: 30,
+        x: isMobile ? '-15%' : '-10%', 
+        y: isMobile ? '110%' : '80%', 
+        scale: isMobile ? 0.7 : 1, 
+        opacity: 1, 
+        zIndex: 30,
         rotate: 0
       };
     }
     // Position 2: Bottom-Out (Exiting/Full Opacity)
     if (relativeIndex === CARD_DATA.length - 1) {
       return { 
-        x: '60%', y: '110%', scale: 0.7, opacity: 1, zIndex: 10,
+        x: isMobile ? '30%' : '60%', 
+        y: isMobile ? '140%' : '110%', 
+        scale: isMobile ? 0.4 : 0.7, 
+        opacity: 1, 
+        zIndex: 10,
         rotate: -20
       };
     }
@@ -144,18 +157,21 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-l from-black/40 via-transparent to-transparent" />
 
       {/* Left Content */}
-      <div className="absolute inset-0 flex flex-col justify-center px-8 md:px-16 lg:px-24 pointer-events-none">
-        <div className="mb-4 flex items-center gap-3 font-display">
-          <div className="h-[1px] w-8 bg-[#00A8FF]" />
-          <span className="text-xs font-bold uppercase tracking-[0.4em] text-[#00A8FF]">
+      <div className="absolute inset-0 flex flex-col justify-center -mt-80 md:-mt-32 px-8 md:px-16 lg:px-24 pointer-events-none">
+        <div className="mb-2 md:mb-4 flex items-center gap-2 md:gap-3">
+          <div className="h-[1px] w-4 md:w-8 bg-[#00A8FF]" />
+          <span 
+            className="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] md:tracking-[0.4em] text-[#00A8FF]"
+            style={{ fontFamily: '"Google Sans", "Product Sans", sans-serif' }}
+          >
             IT Solutions for the Ambitious
           </span>
         </div>
         <h1
-          className="font-black tracking-tighter text-white leading-[0.9] font-display"
-          style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
+          className="font-black tracking-tighter text-white leading-[0.95] md:leading-[0.9] font-display"
+          style={{ fontSize: 'clamp(1.5rem, 6vw, 3.5rem)' }}
         >
-          We Build Digital
+          We Build <br className="md:hidden" /> Digital
           <br />
           <div className="relative h-[1.1em] overflow-hidden">
             <AnimatePresence mode="wait">
@@ -207,9 +223,9 @@ export default function Hero() {
                 opacity: { duration: 1.2, ease: "easeInOut" },
                 default: { duration: 1.5 }
               }}
-              className="absolute right-0 top-0 -translate-y-1/2 w-full max-w-[450px] p-6 pointer-events-auto"
+              className="absolute right-0 top-0 -translate-y-1/2 w-full max-w-[320px] md:max-w-[450px] p-4 md:p-6 pointer-events-auto"
             >
-              <div className={`relative rounded-3xl border border-white/10 overflow-hidden backdrop-blur-2xl p-8 shadow-2xl bg-gradient-to-br ${card.bgGradient} h-[420px] flex flex-col`}>
+              <div className={`relative rounded-2xl md:rounded-3xl border border-white/10 overflow-hidden backdrop-blur-2xl p-6 md:p-8 shadow-2xl bg-gradient-to-br ${card.bgGradient} h-[320px] md:h-[420px] flex flex-col`}>
                 {/* Visual Background */}
                 {card.visual}
 
@@ -219,19 +235,19 @@ export default function Hero() {
                       {card.eyebrow}
                     </span>
                   </div>
-                  <h2 className="text-2xl md:text-3xl font-bold mb-4 leading-tight tracking-tight text-white">
+                  <h2 className="text-xl md:text-3xl font-bold mb-2 md:mb-4 leading-tight tracking-tight text-white">
                     {card.headline}
                   </h2>
-                  <p className="text-sm text-white/50 mb-8 leading-relaxed line-clamp-4">
+                  <p className="text-sm md:text-sm text-white/50 mb-4 md:mb-8 leading-relaxed line-clamp-3 md:line-clamp-4">
                     {card.subhead}
                   </p>
-                  <div className="flex gap-4 mt-auto">
-                    <button className="flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[12px] font-bold text-black transition-transform hover:scale-105">
+                  <div className="flex flex-wrap gap-2 md:gap-4 mt-auto">
+                    <button className="flex items-center gap-1 md:gap-2 rounded-full bg-white px-4 md:px-6 py-2 md:py-3 text-[10px] md:text-[12px] font-bold text-black transition-transform hover:scale-105">
                       {card.ctaPrimary}
-                      <ArrowRight size={16} />
+                      <ArrowRight size={14} className="md:w-4 md:h-4" />
                     </button>
                     {card.ctaSecondary && (
-                      <button className="flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-[12px] font-bold text-white transition-colors hover:bg-white/5">
+                      <button className="flex items-center gap-1 md:gap-2 rounded-full border border-white/20 px-4 md:px-6 py-2 md:py-3 text-[10px] md:text-[12px] font-bold text-white transition-colors hover:bg-white/5">
                         {card.ctaSecondary}
                       </button>
                     )}

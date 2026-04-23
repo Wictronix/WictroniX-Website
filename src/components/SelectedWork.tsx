@@ -38,10 +38,10 @@ const PROJECTS = [
 
 export default function SelectedWork() {
   return (
-    <section id="work" className="relative z-20 w-full bg-[#050505] pt-32 pb-32 rounded-t-[5rem] -mt-24 border-t border-white/5 shadow-[0_-50px_100px_rgba(0,0,0,0.5)]">
+    <section id="work" className="relative z-20 w-full bg-[#050505] pt-32 pb-32 rounded-t-[5rem] -mt-24 border-t border-white/5 shadow-none md:shadow-[0_-50px_100px_rgba(0,0,0,0.5)]">
       <div className="relative z-10 mx-auto max-w-7xl px-8">
         {/* Header with 3D Tilt */}
-        <div className="mb-32 text-center flex flex-col items-center">
+        <div className="mb-12 md:mb-32 text-center flex flex-col items-center">
           <motion.span 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -56,14 +56,14 @@ export default function SelectedWork() {
         </div>
 
         {/* Staggered Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-20 md:gap-y-[32rem]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-10 md:gap-y-[32rem] max-w-5xl mx-auto">
           {PROJECTS.map((project, i) => (
             <ProjectCard key={i} project={project} index={i} />
           ))}
         </div>
 
         {/* View All Projects Button */}
-        <div className="mt-[29rem] relative flex justify-center items-center">
+        <div className="mt-20 md:mt-[29rem] relative flex justify-center items-center">
           {/* Cinematic Technical Ribbon (Now Behind) */}
           <div className="absolute w-screen left-1/2 -translate-x-1/2 pointer-events-none opacity-40">
             <CinematicRibbon />
@@ -84,7 +84,7 @@ export default function SelectedWork() {
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-0 bg-[#00A8FF] transition-all duration-500 group-hover:w-[60%]" />
             
             <div className="relative flex items-center gap-4">
-              <span className="text-xs font-black uppercase tracking-[0.4em] text-white/90 group-hover:text-white transition-colors font-display">
+              <span className="text-xs font-black uppercase tracking-[0.4em] text-white/90 group-hover:text-white transition-colors font-sans">
                 Explore Full Archive
               </span>
               <div className="h-[1px] w-6 bg-[#00A8FF]/40 transition-all duration-500 group-hover:w-10 group-hover:bg-[#00A8FF]" />
@@ -220,12 +220,12 @@ function Header3D() {
         transformStyle: 'preserve-3d',
         textShadow: `${textShadowX} ${textShadowY} 20px rgba(0, 168, 255, 0.2)`
       }}
-      className="relative text-4xl md:text-7xl font-black tracking-tighter text-white uppercase font-display cursor-default select-none py-10 px-20"
+      className="relative w-full text-xl md:text-5xl font-black tracking-tighter text-white uppercase font-display cursor-default select-none py-2 md:py-10 text-center flex flex-wrap justify-center items-center gap-x-6 md:gap-x-8"
     >
       {[
         { text: "Built.", z: "50px", color: "white", offset: 0 },
         { text: "Shipped.", z: "30px", color: "white", offset: 0.05 },
-        { text: "Measured.", z: "70px", color: "transparent", offset: 0.1, stroke: true, wide: true }
+        { text: "Measured.", z: "70px", color: "#00A8FF", offset: 0.1 }
       ].map((word, i) => (
         <motion.span
           key={i}
@@ -236,10 +236,7 @@ function Header3D() {
             z: zProgress,
             transformStyle: 'preserve-3d',
             color: word.color,
-            WebkitTextStroke: word.stroke ? "1px #00A8FF" : "none",
-            letterSpacing: word.wide ? "0.05em" : "-0.05em",
-            display: 'inline-block',
-            marginRight: '1.5rem'
+            display: 'inline-block'
           }}
           className="relative"
         >
@@ -292,14 +289,6 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
       data-cursor="explore"
       className={`group relative flex flex-col ${index % 2 !== 0 ? 'md:translate-y-[24rem]' : ''}`}
     >
-      {/* Metric Badge (Floating above everything) */}
-      <div className="absolute -top-12 left-0 z-30 flex items-center gap-3">
-        <div className="h-[2px] w-8 bg-[#00A8FF]" />
-        <span className="text-[10px] font-black text-[#00A8FF] tracking-[0.3em] uppercase font-display">
-          {project.metric}
-        </span>
-      </div>
-
       {/* Main 3D Stage */}
       <motion.div 
         onMouseMove={handleMouseMove}
@@ -328,40 +317,41 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
           <motion.img 
             src={project.image} 
             alt={project.title}
-            className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110"
+            className="h-full w-full object-cover"
           />
           {/* Dark Overlay Gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60" />
         </motion.div>
 
-        {/* Floating Technical Glass Panel */}
-        <motion.div 
-          style={{ 
-            x: panelX, 
-            y: panelY,
-            translateZ: '100px',
-            transformStyle: 'preserve-3d'
-          }}
-          className="absolute bottom-4 left-6 right-6 p-5 bg-black/40 backdrop-blur-2xl border border-white/10 rounded-[1.2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col justify-end"
+        {/* Clean Text Overlay */}
+        <div 
+          style={{ transform: 'translateZ(60px)' }}
+          className="absolute bottom-0 left-0 right-0 p-8 flex flex-col justify-end pointer-events-none"
         >
-          <div className="flex flex-col">
-            <h3 className="text-xl md:text-2xl font-black text-white uppercase font-display tracking-tighter leading-none mb-3">
-              {project.title}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag: string, i: number) => (
-                <span key={i} className="text-[7px] font-bold uppercase tracking-[0.1em] text-white/40 border border-white/5 px-2 py-0.5 rounded-md bg-white/5">
-                  {tag}
-                </span>
-              ))}
-            </div>
+          {/* Internal Metric Badge */}
+          <div className="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full w-fit mb-4 shadow-lg">
+            <div className="w-1.5 h-1.5 rounded-full bg-[#00A8FF]" />
+            <span className="text-[9px] font-bold text-white tracking-[0.15em] uppercase font-display">
+              {project.metric}
+            </span>
           </div>
 
-          {/* Technical Corner Marking */}
-          <div className="absolute top-3 right-4 text-[7px] font-mono text-white/20 tracking-tighter uppercase">
-            Project.Ref_{index + 1} // 2026.WX
+          <h3 className="text-xl md:text-2xl font-medium text-white tracking-tight mb-2">
+            {project.title}
+          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            {project.tags.map((tag: string, i: number) => (
+              <React.Fragment key={i}>
+                <span className="text-xs text-white/70">
+                  {tag}
+                </span>
+                {i < project.tags.length - 1 && (
+                  <span className="text-white/30 text-[10px]">•</span>
+                )}
+              </React.Fragment>
+            ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Floating Geometric Decoration (Z-depth) */}
         <motion.div 

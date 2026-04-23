@@ -3,313 +3,322 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
-import { ArrowRight, Cpu, Globe, Rocket, Zap, BarChart3, Search, Share2, Target, Briefcase, TrendingUp, Lightbulb, Users } from 'lucide-react';
+import { ArrowRight, Briefcase, Globe, Rocket, Zap, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// ── Service Data ────────────────────────────────────────────────────────────
 const SERVICES = [
   {
     id: 'technology',
-    eyebrow: '◆ TECHNOLOGY',
+    eyebrow: 'TECHNOLOGY',
     headline: 'Web & Mobile Apps',
     items: ['AI Agents', 'SaaS Products', 'Cloud & DevOps', 'UI/UX Design'],
-    color: 'blue',
-    accent: '#3b82f6',
-    gradient: 'from-blue-500/20 via-blue-400/5 to-indigo-500/20',
-    border: 'border-blue-500/30',
-    glow: 'shadow-[0_0_30px_rgba(59,130,246,0.3)]',
-    icon: <Briefcase className="w-6 h-6 text-blue-400" />,
+    accent: '#00A8FF',
+    accentRgb: '0, 168, 255',
+    bgImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800',
+    icon: <Briefcase className="w-5 h-5" />,
     link: '/services/technology',
-    objects: (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div 
-          animate={{ y: [0, -20, 0], rotate: [0, 10, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-10 right-10 w-16 h-16 border border-blue-500/20 rounded-xl bg-blue-500/5"
-        />
-        <motion.div 
-          animate={{ x: [0, 15, 0], y: [0, 10, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute bottom-20 left-10 w-12 h-12 border border-[#00A8FF]/10 rounded-full bg-[#00A8FF]/5"
-        />
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/2 left-1/4 w-2 h-2 rounded-full bg-blue-400"
-        />
-      </div>
-    )
   },
   {
     id: 'marketing',
-    eyebrow: '◈ MARKETING',
-    headline: 'SEO & Organic',
+    eyebrow: 'MARKETING',
+    headline: 'SEO & Growth',
     items: ['Performance Ads', 'Brand & Identity', 'Content Strategy', 'Social Media'],
-    color: 'green',
-    accent: '#10b981',
-    gradient: 'from-emerald-500/20 via-green-400/5 to-teal-500/20',
-    border: 'border-emerald-500/30',
-    glow: 'shadow-[0_0_30px_rgba(16,185,129,0.3)]',
-    icon: <Globe className="w-6 h-6 text-emerald-400" />,
+    accent: '#00A8FF',
+    accentRgb: '0, 168, 255',
+    bgImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800',
+    icon: <Globe className="w-5 h-5" />,
     link: '/services/marketing',
-    objects: (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div 
-          animate={{ scale: [1, 1.1, 1], rotate: [0, -10, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-20 left-10 w-20 h-20 border border-emerald-500/20 rounded-full bg-emerald-500/5 "
-        />
-        <motion.div 
-          animate={{ y: [0, 30, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-          className="absolute bottom-10 right-20 w-14 h-14 border border-teal-500/10 rotate-45 bg-teal-500/5"
-        />
-        <motion.div 
-          animate={{ opacity: [0.2, 0.5, 0.2] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 right-1/4 w-3 h-3 rounded-full bg-emerald-400"
-        />
-      </div>
-    )
   },
   {
     id: 'consulting',
-    eyebrow: '◇ CONSULTING',
+    eyebrow: 'CONSULTING',
     headline: 'GTM Strategy',
     items: ['Business Dev', 'Fundraising', 'Market Research', 'Operations'],
-    color: 'amber',
-    accent: '#f59e0b',
-    gradient: 'from-amber-500/20 via-orange-400/5 to-yellow-500/20',
-    border: 'border-amber-500/30',
-    glow: 'shadow-[0_0_30px_rgba(245,158,11,0.3)]',
-    icon: <Rocket className="w-6 h-6 text-amber-400" />,
+    accent: '#00A8FF',
+    accentRgb: '0, 168, 255',
+    bgImage: 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800',
+    icon: <Rocket className="w-5 h-5" />,
     link: '/services/consulting',
-    objects: (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div 
-          animate={{ x: [-20, 20, -20] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 left-0 right-0 h-[1px] bg-amber-500/10 shadow-[0_0_10px_amber-500/5]"
-        />
-        <motion.div 
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-10 -right-10 w-40 h-40 border border-amber-500/5 rounded-full"
-        />
-        <motion.div 
-          animate={{ y: [0, -15, 0], scale: [1, 1.1, 1] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-1/4 left-1/3 w-10 h-10 border border-orange-500/20 rounded-lg bg-orange-500/5"
-        />
-      </div>
-    )
   },
   {
     id: 'ai-automation',
-    eyebrow: '◆ AI AUTOMATION',
+    eyebrow: 'AI AUTOMATION',
     headline: 'Custom AI Agents',
     items: ['LLM Integration', 'Workflow Automation', 'Predictive Analytics', 'Voice AI'],
-    color: 'purple',
-    accent: '#a855f7',
-    gradient: 'from-purple-500/20 via-fuchsia-400/5 to-violet-500/20',
-    border: 'border-purple-500/30',
-    glow: 'shadow-[0_0_30px_rgba(168,85,247,0.3)]',
-    icon: <Zap className="w-6 h-6 text-purple-400" />,
+    accent: '#00A8FF',
+    accentRgb: '0, 168, 255',
+    bgImage: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800',
+    icon: <Zap className="w-5 h-5" />,
     link: '/services/ai',
-    objects: (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div 
-          animate={{ 
-            opacity: [0.1, 0.3, 0.1],
-            scale: [0.8, 1.2, 0.8]
-          }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(168,85,247,0.1),transparent_70%)]"
-        />
-        <div className="absolute top-1/4 left-10 grid grid-cols-2 gap-2 opacity-20">
-          {[...Array(4)].map((_, i) => (
-            <motion.div 
-              key={i}
-              animate={{ opacity: [0.2, 1, 0.2] }}
-              transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}
-              className="w-2 h-2 bg-purple-400 rounded-sm"
-            />
-          ))}
-        </div>
-      </div>
-    )
   },
   {
     id: 'creative-studio',
-    eyebrow: '◈ CREATIVE STUDIO',
+    eyebrow: 'CREATIVE STUDIO',
     headline: 'Brand Identity',
     items: ['Motion Graphics', '3D Visualization', 'Interactive Design', 'Content Creation'],
-    color: 'rose',
-    accent: '#f43f5e',
-    gradient: 'from-rose-500/20 via-pink-400/5 to-red-500/20',
-    border: 'border-rose-500/30',
-    glow: 'shadow-[0_0_30px_rgba(244,63,94,0.3)]',
-    icon: <Lightbulb className="w-6 h-6 text-rose-400" />,
+    accent: '#00A8FF',
+    accentRgb: '0, 168, 255',
+    bgImage: 'https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=800',
+    icon: <Lightbulb className="w-5 h-5" />,
     link: '/services/creative',
-    objects: (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div 
-          animate={{ 
-            rotate: [0, 360],
-          }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute -bottom-20 -left-20 w-60 h-60 border border-rose-500/10 rounded-[40%]"
-        />
-        <motion.div 
-          animate={{ 
-            y: [-10, 10, -10],
-          }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 right-1/4 w-12 h-12 border border-rose-500/20 rounded-full bg-rose-500/5"
-        />
-      </div>
-    )
-  }
+  },
 ];
+
+
+
+// ── Card scatter positions ──────────────────────────────────────────────────
+// Cards aligned in a single horizontal line
+const CARD_POSITIONS = [
+  { x: 80,  y: 35, rotate: 0, scale: 1.0 },   
+  { x: 112, y: 35, rotate: 0, scale: 1.0 },   
+  { x: 144, y: 35, rotate: 0, scale: 1.0 },   
+  { x: 176, y: 35, rotate: 0, scale: 1.0 },   
+  { x: 208, y: 35, rotate: 0, scale: 1.0 },   
+];
+
+const DECOR = [
+  { x: '90%',  y: '70%', size: 400,  rotate: 20,  color: '#00A8FF', opacity: 0.15 },
+  { x: '140%', y: '10%', size: 300,  rotate: -30, color: '#00A8FF', opacity: 0.15 },
+  { x: '190%', y: '75%', size: 500,  rotate: 15,  color: '#00A8FF', opacity: 0.12 },
+];
+
+// Canvas needs to be wider to accommodate larger cards and spacing
+const CANVAS_W_VW = 340;
 
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef  = useRef<HTMLDivElement>(null);
+  const headerRef  = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    let mm = gsap.matchMedia();
+
+    mm.add("(min-width: 768px)", () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top top",
-          end: "+=200%",
+          start: 'top top',
+          end: () => `+=${vh * 6}`,
           pin: true,
-          scrub: true,
+          pinSpacing: false,
+          scrub: 1,
           invalidateOnRefresh: true,
-        }
+        },
       });
 
-      // 1. Pass through: Header moves to top docking position
-      tl.fromTo(headerRef.current,
-        { y: "40vh", opacity: 0 },
-        { y: "0vh", opacity: 1, duration: 1, ease: "power2.out" }
-      );
+      gsap.set(headerRef.current, {
+        top: '50%',
+        left: '50vw',
+        xPercent: -50,
+        yPercent: -50,
+        textAlign: 'left',
+        opacity: 1,
+        scale: 1.5,
+      });
 
-      // 3. Horizontal Scroll
-      tl.to(containerRef.current, {
-        x: () => -(containerRef.current!.scrollWidth - window.innerWidth),
-        ease: "none",
-        duration: 3,
-      }, "+=0.2");
+      tl.to(headerRef.current, {
+        top: '10%',
+        left: '5vw',
+        xPercent: 0,
+        yPercent: 0,
+        scale: 1,
+        duration: 2.5,
+        ease: 'power2.inOut',
+      }, 0.6);
 
-    }, sectionRef);
+      tl.to(canvasRef.current, {
+        x: -vw * 1.755,
+        ease: 'none',
+        duration: 4.1,
+      }, 1.6);
 
-    return () => ctx.revert();
+      tl.to(canvasRef.current, {
+        scale: 0.8,
+        opacity: 0,
+        filter: 'blur(20px)',
+        duration: 0.3,
+        ease: 'power2.in',
+      }, 5.7);
+      
+      tl.to(sectionRef.current, {
+        backgroundColor: '#060606',
+        duration: 0.3,
+        ease: 'power2.in',
+      }, 5.7);
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} id="services" className="relative bg-black h-screen overflow-hidden flex flex-col justify-start pt-12 md:pt-16">
-      {/* Header - Docks at top */}
-      <div ref={headerRef} className="relative z-20 px-8 md:px-[10vw] mb-8 md:mb-12">
-        <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/30 block mb-2 font-display">
-          What we do
-        </span>
-        <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white uppercase font-display leading-[1.1]">
-          Three Engines. <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00A8FF] via-emerald-400 to-amber-400">
-            One Execution Layer.
+    <section
+      ref={sectionRef}
+      className="relative w-full h-auto md:h-screen bg-[#F5F5F0] py-20 md:py-0 overflow-visible md:overflow-hidden"
+    >
+      {/* ── Mobile Layout (Stack) ── */}
+      <div className="md:hidden flex flex-col px-6 w-full">
+        <div className="mb-12">
+          <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-[#00A8FF] block mb-2 font-display">
+            What we do
           </span>
-        </h2>
-      </div>
-
-      {/* Horizontal Scroll Area - Centered Vertically in remaining space */}
-      <div className="relative flex-1 flex items-center w-full overflow-visible">
-        <div 
-          ref={containerRef} 
-          className="flex gap-6 px-8 md:px-[10vw] w-max items-center"
-        >
-          {SERVICES.map((service, index) => (
-            <div key={service.id} className="w-[240px] md:w-[320px]">
-              <ServiceCard service={service} index={index} />
+          <h2 className="text-3xl font-black tracking-tighter text-[#1a1a1a] uppercase font-display leading-[1] mb-4">
+            Three Engines. <br />
+            <span style={{ WebkitTextStroke: '1px rgba(0,0,0,0.4)', color: 'rgba(0,0,0,0.1)' }}>One Execution Layer.</span>
+          </h2>
+          <p className="text-sm text-[#1a1a1a]/60 font-sans leading-relaxed">
+            Tech · Marketing · Strategy — unified into one output.
+          </p>
+        </div>
+        
+        <div className="flex flex-col gap-8 pb-10">
+          {SERVICES.map((service) => (
+            <div key={service.id} className="w-full">
+              <ServiceCard service={service} />
             </div>
           ))}
+        </div>
+      </div>
 
-          {/* Minimal Final Link */}
-          <div className="w-[240px] md:w-[300px] aspect-[4/5] flex flex-col items-center justify-center text-center p-6 border border-white/5 rounded-[1.5rem] bg-white/5">
-            <h3 className="text-lg font-black text-white/20 uppercase tracking-tighter mb-4 font-display">
-              Ready to <br />Execute?
-            </h3>
-            <Link 
-              href="/contact"
-              className="px-6 py-3 border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-white hover:text-black transition-all"
+      {/* ── Desktop Canvas (Horizontal) ── */}
+      <div className="hidden md:block absolute inset-0 overflow-hidden">
+        <div
+          ref={canvasRef}
+          className="absolute top-0 left-0 h-full"
+          style={{
+            width: `${CANVAS_W_VW}vw`,
+            willChange: 'transform',
+          }}
+        >
+          {/* ... Header and Cards (unchanged) ... */}
+          <div
+            ref={headerRef}
+            className="absolute z-30 px-8 md:px-16 pointer-events-none w-full max-w-4xl"
+          >
+            <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-[#00A8FF] block mb-2 font-display">
+              What we do
+            </span>
+            <h2
+              className="font-black tracking-tighter text-[#1a1a1a] uppercase font-display leading-[1]"
+              style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3rem)' }}
             >
-              Get in Touch
-            </Link>
+              Three Engines.{' '}
+              <span style={{ WebkitTextStroke: '1.5px rgba(0,0,0,0.4)', color: 'rgba(0,0,0,0.1)' }}>
+                One Execution Layer.
+              </span>
+            </h2>
+            <p className="mt-3 text-sm text-[#1a1a1a]/60 font-sans leading-relaxed">
+              Tech · Marketing · Strategy — unified into one output.
+            </p>
           </div>
+
+          {SERVICES.map((service, i) => {
+            const pos = CARD_POSITIONS[i];
+            return (
+              <div
+                key={service.id}
+                className="absolute w-[320px] md:w-[350px] z-10"
+                style={{
+                  left:      `${pos.x}vw`,
+                  top:       `50%`,
+                  transform: `translateY(-50%) rotate(${pos.rotate}deg) scale(${pos.scale})`,
+                }}
+              >
+                <ServiceCard service={service} />
+              </div>
+            );
+          })}
+
+          {DECOR.map((d, i) => (
+            <div
+              key={`decor-${i}`}
+              className="absolute rounded-[35%] pointer-events-none blur-[80px]"
+              style={{
+                left:       d.x,
+                top:        d.y,
+                width:      d.size,
+                height:     d.size,
+                background: d.color,
+                opacity:    d.opacity,
+                transform:  `rotate(${d.rotate}deg)`,
+              }}
+            />
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function ServiceCard({ service, index }: { service: any, index: number }) {
+// ── Service Card ──────────────────────────────────────────────────────────────
+function ServiceCard({ service }: { service: typeof SERVICES[number] }) {
   return (
-    <motion.div
-      className="service-card group relative w-full aspect-[4/5] rounded-[1.5rem] border border-white/5 bg-[#0a0a0a] overflow-hidden transition-all duration-700 hover:border-transparent"
-      style={{ 
-        transformStyle: 'preserve-3d',
-      }}
+    <div
+      className="group relative p-8 md:p-10 shadow-2xl hover:-translate-y-2 cursor-default transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,168,255,0.15)] overflow-hidden bg-[#0a0a0a] rounded-[2rem] border border-white/5"
     >
-      {/* Background Gradient Layer */}
-      <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
+      {/* Top Accent Line */}
+      <div className="absolute top-0 left-0 w-0 h-[2px] bg-[#00A8FF] group-hover:w-full transition-all duration-700 ease-out z-20" />
       
-      {/* Border Glow Layer */}
-      <div className={`absolute inset-0 rounded-[2.5rem] border-2 ${service.border} opacity-0 group-hover:opacity-100 group-hover:${service.glow} transition-all duration-700`} />
-
-      {/* 3D Moving Objects */}
-      {service.objects}
-
-      {/* Content */}
-      <div className="relative z-20 h-full p-6 md:p-8 flex flex-col">
-        <div className="mb-4 p-2 w-fit rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform duration-500">
-          {service.icon}
-        </div>
-
-        <span className="text-[8px] font-bold tracking-[0.3em] text-white/30 uppercase mb-2 block font-display">
-          {service.eyebrow}
-        </span>
-
-        <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-tighter mb-4 font-display group-hover:text-white transition-colors">
-          {service.headline}
-        </h3>
-
-        <div className="space-y-2 mb-auto">
-          {service.items.map((item: string, i: number) => (
-            <div key={i} className="flex items-center gap-2">
-              <div className="w-1 h-1 rounded-full bg-white/20 group-hover:bg-current" style={{ color: service.accent }} />
-              <span className="text-[10px] md:text-[12px] text-white/50 group-hover:text-white/80 transition-colors font-sans">
-                {item}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <Link 
-          href={service.link}
-          className="mt-8 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/40 group-hover:text-white transition-all group-hover:translate-x-2"
-        >
-          Explore <ArrowRight size={14} />
-        </Link>
+      {/* Immersive Dark Background Image */}
+      <div className="absolute inset-0 opacity-10 grayscale group-hover:grayscale-0 transition-all duration-1000 z-0">
+        <img 
+          src={service.bgImage} 
+          alt={`${service.headline} Background`} 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-transparent to-[#0a0a0a]" />
       </div>
 
-      {/* 3D Moving Objects */}
-      {service.objects}
+      {/* Icon */}
+      <div
+        className="relative z-10 mb-6 p-4 w-fit rounded-xl transition-all duration-400 group-hover:scale-110 border border-[#00A8FF]/20 bg-[#00A8FF]/5 text-[#00A8FF]"
+      >
+        {service.icon}
+      </div>
 
-      {/* Content */}
-      {/* ... (content div is already handled) */}
-    </motion.div>
+      {/* Eyebrow */}
+      <span
+        className="relative z-10 text-[9px] font-black tracking-[0.4em] uppercase mb-2 block font-sans text-[#00A8FF]"
+      >
+        // {service.eyebrow}
+      </span>
+
+      {/* Headline */}
+      <h3
+        className="relative z-10 text-xl md:text-2xl font-black uppercase tracking-tighter mb-6 font-display text-white"
+      >
+        {service.headline}
+      </h3>
+
+      {/* Items */}
+      <div className="relative z-10 space-y-3 mb-8 border-l border-white/10 pl-4">
+        {service.items.map((item, i) => (
+          <div key={i} className="flex items-center gap-3 group/item">
+            <div
+              className="w-1 h-1 rounded-full shrink-0 transition-all duration-300 bg-white/20 group-hover/item:bg-[#00A8FF] group-hover/item:scale-150"
+            />
+            <span
+              className="text-[12px] font-sans text-white/60 group-hover/item:text-white transition-colors"
+            >
+              {item}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* CTA */}
+      <Link
+        href={service.link}
+        className="relative z-10 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 group-hover:gap-4 text-white"
+      >
+        Explore <ArrowRight size={14} className="text-[#00A8FF]" />
+      </Link>
+    </div>
   );
 }
+

@@ -1,317 +1,352 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { Quote, X, ChevronLeft, ChevronRight, Play, Globe, Users, TrendingUp, Zap } from 'lucide-react';
 import gsap from 'gsap';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
-import { Play, X, ChevronLeft, ChevronRight, Quote, ExternalLink } from 'lucide-react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const LinkedInIcon = ({ size = 24, className = "" }: { size?: number, className?: string }) => (
-  <svg 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="currentColor" 
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-  </svg>
-);
+gsap.registerPlugin(ScrollTrigger);
 
 const LOGOS = [
-  { name: 'TechScale', icon: '⚡' },
-  { name: 'GrowthAI', icon: '🧠' },
-  { name: 'FinFlow', icon: '💳' },
-  { name: 'CloudNet', icon: '☁️' },
-  { name: 'DataCore', icon: '📊' },
-  { name: 'Nexus IT', icon: '🌐' },
-  { name: 'Vortex', icon: '🌀' },
-  { name: 'Apex Solutions', icon: '🏔️' },
+  { name: 'FINTECH', icon: <Globe size={24} /> },
+  { name: 'AI.CORE', icon: <Zap size={24} /> },
+  { name: 'CLOUD.SYS', icon: <TrendingUp size={24} /> },
+  { name: 'B2B.SCALE', icon: <Users size={24} /> },
+  { name: 'SaaS.X', icon: <Globe size={24} /> },
+  { name: 'TECH.FLOW', icon: <Zap size={24} /> },
 ];
 
 const METRICS = [
-  { value: 50, suffix: '+', label: 'Projects Shipped' },
-  { value: 4, suffix: '', label: 'Countries Served' },
-  { value: 2, prefix: '₹', suffix: 'Cr+', label: 'Revenue Generated for Clients' },
-  { value: 12, suffix: '+', label: 'Industries Served' },
+  { value: 50, suffix: '+', label: 'Global Partners', prefix: '' },
+  { value: 99, suffix: '%', label: 'Client Retention', prefix: '' },
+  { value: 4, suffix: 'B+', label: 'User Reach', prefix: '₹' },
+  { value: 12, suffix: 'x', label: 'Average Growth', prefix: '' },
 ];
 
 const TESTIMONIALS = [
   {
-    id: 1,
-    quote: "WictroniX didn't just build our platform—they generated ₹40L in pipeline within 60 days. They think like co-founders, not vendors.",
-    name: "Arjun Mehta",
-    title: "Founder & CEO",
-    company: "FinTech Scale-up",
-    tags: ["Tech", "Strategy"],
-    link: "https://linkedin.com/posts/arjun-mehta-wictronix",
-    image: "https://i.pravatar.cc/150?u=arjun",
-    video: "https://www.w3schools.com/html/mov_bbb.mp4" // Placeholder video
+    quote: "WictroniX didn't just build our product; they engineered our entire growth trajectory. Their execution model is unparalleled.",
+    name: "Alex Rivera",
+    title: "CTO",
+    company: "NexGen Finance",
+    image: "https://i.pravatar.cc/150?u=alex"
   },
   {
-    id: 2,
-    quote: "Their execution speed is unmatched. We went from concept to a fully functional AI-driven dashboard in under 3 weeks. Incredible precision.",
+    quote: "The speed and precision of their delivery transformed our legacy systems into a high-performance ecosystem in weeks.",
     name: "Sarah Chen",
     title: "Head of Product",
-    company: "GrowthAI",
-    tags: ["AI", "Enterprise"],
-    link: "https://linkedin.com/posts/sarah-chen-wictronix",
+    company: "CloudVantage",
     image: "https://i.pravatar.cc/150?u=sarah"
   },
   {
-    id: 3,
-    quote: "The team at WictroniX understands the bridge between code and commerce. Our conversion rates tripled after their UX overhaul.",
-    name: "David Ross",
-    title: "CMO",
-    company: "Nexus IT",
-    tags: ["Marketing", "UX"],
-    link: "https://linkedin.com/posts/david-ross-wictronix",
+    quote: "Rarely do you find an agency that understands the intersection of deep tech and human-centric design so perfectly.",
+    name: "Marcus Thorne",
+    title: "Founder",
+    company: "Aether AI",
+    image: "https://i.pravatar.cc/150?u=marcus"
+  },
+  {
+    quote: "Their methodology allowed us to scale from zero to 100k users without a single infrastructure bottleneck.",
+    name: "Elena Vance",
+    title: "COO",
+    company: "Velocity.io",
+    image: "https://i.pravatar.cc/150?u=elena"
+  },
+  {
+    quote: "Working with WictroniX is like having an elite SWAT team for your digital infrastructure. Pure execution.",
+    name: "David Park",
+    title: "Technical Lead",
+    company: "Orbit Systems",
     image: "https://i.pravatar.cc/150?u=david"
   }
 ];
 
 export default function SocialTrust() {
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const title3DRef = useRef<HTMLHeadingElement>(null);
   const isInView = useInView(sectionRef, { once: false, amount: 0.1 });
 
-  // Use static transformations for strips to avoid Hydration Mismatch
-  const strip1 = LOGOS;
-  const strip2 = [...LOGOS].reverse();
-  const strip3 = LOGOS.slice(3).concat(LOGOS.slice(0, 3));
-  const strip4 = LOGOS.slice(5).concat(LOGOS.slice(0, 5));
-
   return (
-    <section 
-      ref={sectionRef}
-      id="social-trust"
-      className="relative py-48 bg-[#fdfbf7] overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto px-8 relative z-10">
-        {/* Header - Editorial Style */}
-        <div className="mb-32 flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="max-w-3xl">
+    <section id="social-trust" ref={sectionRef} className="relative py-32 overflow-hidden bg-[#F5F5F0]">
+      <div className="mx-auto max-w-7xl px-8 mb-24">
+        {/* Title and 2x2 Metrics Grid Split Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center mb-32">
+          
+          {/* Header (Left Side) */}
+          <div className="max-w-lg">
             <motion.span 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-600 block mb-6 font-display"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              className="text-[10px] font-bold uppercase tracking-[0.5em] text-[#00A8FF]/60 font-display block mb-4"
             >
-              The Trust Network
+              Social Trust
             </motion.span>
             <motion.h2 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="text-5xl md:text-8xl font-black tracking-tighter text-black uppercase font-display leading-[0.85]"
+              transition={{ delay: 0.1 }}
+              className="text-3xl md:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-black via-black to-black/40 leading-none tracking-tighter uppercase font-display mb-6"
             >
-              Building the <br />
-              <span className="text-black/10">Future with</span> <br />
-              Global Teams
+              Trusted by <br />
+              Industry Leaders.
             </motion.h2>
-          </div>
-          
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="max-w-xs"
-          >
-            <p className="text-lg text-black/50 font-sans leading-relaxed">
-              From early-stage scaleups to established enterprises, we've deployed integrated squads that ship revenue-generating outcomes.
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Sub-section A: 4-Strip Marquee */}
-        <div className="mb-32 -mx-8 relative">
-          <div className="flex flex-col gap-2">
-            <MarqueeStrip direction="left" duration={80} logos={strip1} />
-            <MarqueeStrip direction="right" duration={120} logos={strip2} />
-            <MarqueeStrip direction="left" duration={100} logos={strip3} />
-            <MarqueeStrip direction="right" duration={140} logos={strip4} />
-          </div>
-          
-          {/* Fading Edges */}
-          <div className="absolute inset-y-0 left-0 w-64 bg-gradient-to-r from-[#fdfbf7] to-transparent z-20 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-64 bg-gradient-to-l from-[#fdfbf7] to-transparent z-20 pointer-events-none" />
-        </div>
-
-        {/* Sub-section B: Refined Metrics Grid */}
-        <div className="mb-48 grid grid-cols-1 md:grid-cols-4 border-y border-black/5">
-          {METRICS.map((metric, i) => (
-            <div key={i} className={`flex flex-col gap-4 p-12 group transition-colors duration-500 hover:bg-black/[0.02] ${
-              i !== METRICS.length - 1 ? 'md:border-r border-black/5' : ''
-            }`}>
-              <div className="flex flex-col">
-                <div className="flex items-baseline font-display text-5xl md:text-6xl font-black text-black tracking-tighter mb-4">
-                  {metric.prefix && <span className="text-blue-600/30 mr-1">{metric.prefix}</span>}
-                  <Counter value={metric.value} isInView={isInView} />
-                  <span className="text-blue-600">{metric.suffix}</span>
-                </div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 group-hover:text-blue-600 transition-colors duration-500 font-display">
-                  {metric.label}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Sub-section C: Premium Testimonial Showcase */}
-        <div className="relative">
-          <AnimatePresence mode="wait">
-            <motion.div 
-              key={activeTestimonial}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -40 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center"
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-black/60 font-sans text-sm md:text-lg leading-relaxed"
             >
-              {/* Left Side: Large Quote & Author */}
-              <div className="md:col-span-7 flex flex-col gap-12">
-                <Quote className="text-blue-600 w-16 h-16 opacity-20" />
-                
-                <h3 className="text-2xl md:text-3xl font-medium text-black leading-[1.2] italic tracking-tight">
-                  "{TESTIMONIALS[activeTestimonial].quote}"
-                </h3>
+              We partner with forward-thinking enterprises and high-growth startups to engineer scalable ecosystems and accelerate digital transformation.
+            </motion.p>
+          </div>
 
-                <div className="flex items-center gap-6">
-                  <div className="relative">
-                    <img 
-                      src={TESTIMONIALS[activeTestimonial].image} 
-                      alt={TESTIMONIALS[activeTestimonial].name}
-                      className="w-20 h-20 rounded-2xl object-cover grayscale"
-                    />
-                    <div className="absolute inset-0 rounded-2xl border border-black/5" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-black text-black uppercase tracking-tighter font-display">
-                      {TESTIMONIALS[activeTestimonial].name}
-                    </h4>
-                    <p className="text-sm text-black/40 font-medium">
-                      {TESTIMONIALS[activeTestimonial].title} @ <span className="text-black">{TESTIMONIALS[activeTestimonial].company}</span>
+          {/* Premium Metrics 2x2 Box (Right Side) */}
+          <div className="relative w-full group">
+            <div className="relative grid grid-cols-2 gap-0 rounded-[2rem] border border-white/5 overflow-hidden shadow-2xl bg-black">
+              {/* Background Image */}
+              <img 
+                src="/premium_tech_bg.png" 
+                alt="Tech Background" 
+                className="absolute inset-0 w-full h-full object-cover opacity-100 z-0"
+              />
+              <div className="absolute inset-0 bg-black/30 z-0" />
+              
+              {/* Structured Dividers for 2x2 */}
+              <div className="absolute top-0 left-1/2 w-[1px] h-full bg-gradient-to-b from-transparent via-white/20 to-transparent z-10" />
+              <div className="absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
+              
+              {METRICS.map((metric, i) => (
+                <div key={i} className="relative p-8 md:p-12 flex flex-col items-center md:items-start justify-center overflow-hidden">
+                  <div className="relative z-10">
+                    <div className="flex items-baseline gap-1 font-display text-4xl md:text-5xl font-black text-white tracking-tighter leading-none mb-2">
+                      {metric.prefix && <span className="text-white/20 text-xl">{metric.prefix}</span>}
+                      <Counter value={metric.value} isInView={isInView} />
+                      <span className="text-[#00A8FF] text-2xl">{metric.suffix}</span>
+                    </div>
+                    <p className="text-sm font-black uppercase tracking-[0.2em] text-white/40">
+                      {metric.label}
                     </p>
                   </div>
                 </div>
+              ))}
+            </div>
+            
+            {/* External Tech Accents */}
+            <div className="absolute -top-1 -left-1 w-6 h-6 border-t-2 border-l-2 border-[#00A8FF]/40 rounded-tl-sm z-10" />
+            <div className="absolute -bottom-1 -right-1 w-6 h-6 border-b-2 border-r-2 border-[#00A8FF]/40 rounded-br-sm z-10" />
+          </div>
+        </div>
+
+        {/* Logo Marquee Strips */}
+        <div 
+          className="max-w-4xl mx-auto border-y border-black/5 py-6 mb-24 overflow-hidden flex flex-col gap-6"
+          style={{ maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' }}
+        >
+          <MarqueeStrip logos={LOGOS} direction="left" duration={40} />
+          <MarqueeStrip logos={LOGOS} direction="right" duration={55} />
+          <MarqueeStrip logos={LOGOS} direction="left" duration={70} />
+        </div>
+
+        {/* Background Title behind cards */}
+        <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none select-none z-0 overflow-hidden">
+          <motion.h2 
+            initial={{ x: -100, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 0.03 }}
+            transition={{ duration: 1.5, ease: "circOut" }}
+            className="text-[12vw] font-black uppercase tracking-[-0.05em] text-black leading-none whitespace-nowrap"
+          >
+            Testimonials
+          </motion.h2>
+        </div>
+
+        {/* Scattered Testimonials (Desktop) */}
+        <div className="hidden md:block relative w-full h-[800px] -mt-8 overflow-visible">
+          <div className="absolute left-1/2 bottom-0 -translate-x-1/2 w-[800px] h-full perspective-[2000px] z-10">
+            {TESTIMONIALS.slice(0, 5).map((testimonial, i) => (
+              <MagazineCard 
+                key={i} 
+                testimonial={testimonial} 
+                index={i} 
+                isActive={activeIndex === i}
+                onClick={() => setActiveIndex(activeIndex === i ? null : i)}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Stacked Testimonials (Mobile) */}
+        <div className="md:hidden flex flex-col gap-6 w-full -mt-8 relative z-10 px-4">
+          {TESTIMONIALS.slice(0, 3).map((testimonial, i) => (
+            <motion.div 
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="relative w-full p-8 rounded-sm bg-[#1a1a1a] shadow-xl border border-white/5"
+            >
+              <div className="mb-6">
+                <Quote className="w-6 h-6 text-[#00A8FF] opacity-40" />
               </div>
-
-              {/* Right Side: Visual/Video Card */}
-              <div className="md:col-span-5 relative group">
-                <div className="relative aspect-video rounded-[2rem] overflow-hidden bg-black/5 border border-black/5 group-hover:border-blue-600/20 transition-all duration-700">
-                  {TESTIMONIALS[activeTestimonial].video ? (
-                    <div className="absolute inset-0 cursor-pointer" onClick={() => setVideoUrl(TESTIMONIALS[activeTestimonial].video!)}>
-                      <img 
-                        src={TESTIMONIALS[activeTestimonial].image} 
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 opacity-60"
-                        alt="Thumbnail"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-2xl scale-90 group-hover:scale-100 transition-transform duration-500">
-                          <Play className="fill-white ml-1" size={24} />
-                        </div>
-                      </div>
-                      <div className="absolute bottom-8 left-8 right-8 p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-white">
-                        <span className="text-xs font-bold uppercase tracking-widest block mb-1">Impact Case Study</span>
-                        <span className="text-sm font-medium opacity-80 italic">Click to watch video story</span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="absolute inset-0 p-12 flex flex-col justify-center items-center text-center">
-                      <div className="w-20 h-20 rounded-3xl bg-blue-50 flex items-center justify-center text-blue-600 mb-8">
-                        <LinkedInIcon size={32} />
-                      </div>
-                      <p className="text-black/40 font-sans text-sm mb-8 leading-relaxed">
-                        Read the full strategic breakdown of this partnership on LinkedIn.
-                      </p>
-                      <a 
-                        href={TESTIMONIALS[activeTestimonial].link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-8 py-3 bg-black text-white text-xs font-bold uppercase tracking-widest rounded-full hover:bg-blue-600 transition-colors"
-                      >
-                        Open Post
-                      </a>
-                    </div>
-                  )}
-                </div>
-
-                {/* Carousel Navigation */}
-                <div className="absolute -bottom-6 right-0 flex gap-3">
-                  <button 
-                    onClick={() => setActiveTestimonial((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
-                    className="w-12 h-12 rounded-full border border-black/5 bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-lg"
-                  >
-                    <ChevronLeft size={20} />
-                  </button>
-                  <button 
-                    onClick={() => setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length)}
-                    className="w-12 h-12 rounded-full border border-black/5 bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-lg"
-                  >
-                    <ChevronRight size={20} />
-                  </button>
+              <h3 className="text-sm text-white font-medium leading-[1.6] italic mb-8">
+                &ldquo;{testimonial.quote}&rdquo;
+              </h3>
+              <div className="flex items-center gap-4">
+                <img 
+                  src={testimonial.image} 
+                  className="w-10 h-10 rounded-full border border-white/10" 
+                  alt="Avatar"
+                />
+                <div>
+                  <h4 className="text-xs font-black text-white uppercase tracking-wider font-display">
+                    {testimonial.name}
+                  </h4>
+                  <p className="text-[9px] uppercase tracking-widest text-white/40 mt-1 font-display">
+                    {testimonial.title} // {testimonial.company}
+                  </p>
                 </div>
               </div>
             </motion.div>
-          </AnimatePresence>
+          ))}
         </div>
       </div>
 
       {/* Video Modal */}
       <AnimatePresence>
         {videoUrl && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-xl"
           >
-            <button 
-              onClick={() => setVideoUrl(null)}
-              className="absolute top-8 right-8 text-white/40 hover:text-white transition-colors"
-            >
-              <X size={48} />
+            <button onClick={() => setVideoUrl(null)} className="absolute top-8 right-8 text-white/40 hover:text-white">
+              <X size={40} />
             </button>
-            <div className="w-full max-w-5xl aspect-video rounded-[2rem] overflow-hidden bg-black shadow-2xl border border-white/10">
+            <div className="w-full max-w-4xl aspect-video rounded-3xl overflow-hidden shadow-2xl bg-black">
               <video src={videoUrl} controls autoPlay className="w-full h-full" />
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-
-      <style jsx global>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        @keyframes marquee-reverse {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0); }
-        }
-        .animate-marquee {
-          animation: marquee var(--duration, 40s) linear infinite;
-        }
-        .animate-marquee-reverse {
-          animation: marquee-reverse var(--duration, 40s) linear infinite;
-        }
-        .pause-marquee {
-          animation-play-state: paused;
-        }
-      `}</style>
     </section>
   );
 }
 
-function MarqueeStrip({ direction = 'left', duration = 40, logos }: { direction?: 'left' | 'right', duration?: number, logos: typeof LOGOS }) {
+function MagazineCard({ testimonial, index, isActive, onClick }: { 
+  testimonial: any, 
+  index: number, 
+  isActive: boolean,
+  onClick: () => void
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (cardRef.current && window.innerWidth >= 768) {
+      // Scattered logic: cards appear at varied angles and positions (Centered)
+      const config = [
+        { x: -150, y: -20, rot: -15, delay: 0 },
+        { x: 150, y: -80, rot: 10, delay: 0 }, // Moved lower
+        { x: -80, y: -350, rot: -5, delay: 0 },
+        { x: -380, y: -200, rot: -20, delay: 0 }, // Far left, behind
+        { x: 380, y: -250, rot: 18, delay: 0 },  // Far right, behind
+      ];
+      
+      const { x: xDest, y: yDest, rot, delay } = config[index % config.length];
+
+      gsap.fromTo(cardRef.current,
+        {
+          y: 150,
+          rotationZ: rot * 1.5,
+          opacity: 0,
+        },
+        {
+          x: xDest,
+          y: yDest,
+          rotationZ: rot,
+          opacity: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: cardRef.current,
+            start: 'top 85%',
+            end: 'top 55%',
+            scrub: 1.2,
+          }
+        }
+      );
+    }
+  }, [index]);
+
+  const hoverX = index % 2 === 0 ? -250 : 250;
+
   return (
-    <div className="flex overflow-hidden group select-none py-2" style={{ '--duration': `${duration}s` } as any}>
-      <div className={`flex ${direction === 'left' ? 'animate-marquee' : 'animate-marquee-reverse'} group-hover:pause-marquee whitespace-nowrap`}>
-        {[...logos, ...logos, ...logos].map((logo, i) => (
-          <div 
-            key={i} 
-            className="mx-16 flex items-center gap-4 opacity-100 transition-all duration-700 cursor-default"
-          >
-            <span className="text-4xl filter drop-shadow-sm">{logo.icon}</span>
-            <span className="text-2xl font-black uppercase tracking-tighter text-black font-display">
+    <div
+      ref={cardRef}
+      onClick={onClick}
+      className="absolute left-1/2 bottom-0 -translate-x-1/2 w-[320px] md:w-[450px] overflow-visible"
+      style={{ 
+        willChange: 'transform, opacity',
+        zIndex: isActive ? 100 : 10 + index,
+        transformStyle: 'preserve-3d'
+      }}
+    >
+      <motion.div
+        animate={{ 
+          scale: isActive ? 1.1 : 1, 
+          x: isActive ? hoverX : 0, 
+          rotateZ: isActive ? 0 : undefined,
+          y: isActive ? -20 : 0,
+        }}
+        transition={{ duration: 0.4, ease: "circOut" }}
+        className="relative w-full p-10 rounded-sm bg-[#1a1a1a] shadow-[20px_20px_60px_rgba(0,0,0,0.4)] border border-white/5 overflow-hidden cursor-pointer group"
+      >
+        {/* Editorial Details */}
+        <div className="flex justify-between items-start mb-8">
+          <Quote className="w-8 h-8 text-[#00A8FF] opacity-20 group-hover:opacity-100 transition-opacity" />
+        </div>
+
+        <h3 className="text-sm md:text-base text-white font-medium leading-[1.6] italic mb-10 group-hover:text-white transition-colors">
+          &ldquo;{testimonial.quote}&rdquo;
+        </h3>
+        
+        <div className="flex items-center gap-4">
+          <img 
+            src={testimonial.image} 
+            className="w-12 h-12 rounded-full transition-all duration-500 border border-white/10" 
+            alt="Avatar"
+          />
+          <div>
+            <h4 className="text-xs font-black text-white uppercase tracking-wider font-display">
+              {testimonial.name}
+            </h4>
+            <p className="text-[9px] uppercase tracking-widest text-white/40 mt-1 font-display">
+              {testimonial.title} // {testimonial.company}
+            </p>
+          </div>
+        </div>
+
+        {/* Decorative Magazine Corner */}
+        <div className="absolute top-0 right-0 w-16 h-16 pointer-events-none">
+          <div className="absolute top-4 right-4 w-2 h-2 bg-[#00A8FF]/20 rounded-full group-hover:scale-150 group-hover:bg-[#00A8FF] transition-all" />
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+
+function MarqueeStrip({ direction, duration, logos }: { direction: 'left' | 'right', duration: number, logos: typeof LOGOS }) {
+  return (
+    <div className="flex overflow-hidden select-none py-2">
+      <div className={`flex items-center gap-20 whitespace-nowrap w-max min-w-full animate-marquee${direction === 'right' ? '-reverse' : ''}`} 
+           style={{ '--duration': `${duration}s` } as any}>
+        {[...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos].map((logo, j) => (
+          <div key={j} className="flex items-center gap-4 opacity-100 cursor-default">
+            <div className="text-black">{logo.icon}</div>
+            <span className="text-xl font-black uppercase tracking-tighter text-black font-display">
               {logo.name}
             </span>
           </div>
@@ -323,22 +358,17 @@ function MarqueeStrip({ direction = 'left', duration = 40, logos }: { direction?
 
 function Counter({ value, isInView }: { value: number, isInView: boolean }) {
   const countRef = useRef<HTMLSpanElement>(null);
-  
   useEffect(() => {
     if (isInView && countRef.current) {
-      const obj = { val: 0 };
-      gsap.to(obj, {
+      gsap.to({ val: 0 }, {
         val: value,
-        duration: 2,
+        duration: 2.5,
         ease: 'power3.out',
-        onUpdate: () => {
-          if (countRef.current) {
-            countRef.current.textContent = Math.floor(obj.val).toString();
-          }
+        onUpdate: function() {
+          if (countRef.current) countRef.current.textContent = Math.floor(this.targets()[0].val).toString();
         }
       });
     }
   }, [isInView, value]);
-
   return <span ref={countRef}>0</span>;
 }

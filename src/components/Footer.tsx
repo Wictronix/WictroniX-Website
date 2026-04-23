@@ -59,10 +59,12 @@ export default function Footer() {
                 />
               </div>
             </Link>
-            <p className="text-xl md:text-2xl font-medium leading-tight text-white/60 max-w-md font-display uppercase">
-              The execution layer between your ideas <br />
-              and growth for <span className="text-white">real-world outcomes.</span>
-            </p>
+            <div className="relative pl-6 border-l-2 border-cyan-500/30 py-1 mb-8">
+              <p className="text-sm md:text-lg font-medium leading-tight text-white/60 max-w-xl font-sans">
+                The <span className="text-white">execution layer</span> between your ideas <br />
+                and growth for <span className="text-cyan-500">real-world outcomes.</span>
+              </p>
+            </div>
           </div>
           
           <div className="flex md:justify-end gap-6">
